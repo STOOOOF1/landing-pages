@@ -1,12 +1,12 @@
 /* تتبع زوار صفحات الهبوط الموحد — ملف واحد لكل الصفحات.
    الاستعمال في أي صفحة داخل مستودع landing-pages:
    <script defer src="../analytics.js"></script>
-   يعرف اسم الصفحة من مسارها، ويرسل للوحة الخاصة على menus.zarraqai.com.
+   يعرف اسم الصفحة من مسارها، ويرسل للوحة الخاصة على t.zarraqai.com.
    مجهول الهوية: لا أسماء، ومعرّف زائر عشوائي محلي فقط. */
 (() => {
   'use strict';
   if (!/^https?:$/.test(location.protocol)) return;
-  const ENDPOINT = 'https://menus.zarraqai.com/landing-analytics/track.php';
+  const ENDPOINT = 'https://t.zarraqai.com/track.php';
   const script = document.currentScript;
   const parts = location.pathname.split('/').filter(Boolean);
   const lpIndex = parts.indexOf('landing-pages');
