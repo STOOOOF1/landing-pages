@@ -37,21 +37,14 @@ main,footer>div{max-width:870px;padding:0 22px;margin:auto}section{padding-top:4
 <details><summary><span>٢٠</span>الفرائض والرواتب وخاتمة الرسالة</summary><p>يذكر الطهارة والصلاة والزكاة والحج والصيام، ومن السنن الوتر وركعتا الفجر. ويحذّر من النميمة والكذب والغيبة والبغي والقول على الله بغير علم، ثم يختم بالدعاء والسلام.<a href="matn.pdf#page=14" data-p="14" target="_blank" rel="noopener">ص ٨٨ من الأصل · ١٤ من المرفق ↗</a></p></details>
 </section><section><h2>بين تعريف الإيمان وخاتمة الرسالة</h2><p>حين يقرن المُزَني القول بالعمل في حديثه عن الإيمان، قد يسأل القارئ كيف يظهر هذا المعنى في يومه. وفي الخاتمة يذكر ركعتي الفجر والوتر، ثم ينتقل إلى ما يكفّ عنه لسانه من الكذب والغيبة. جرّب قراءة الفقرتين معًا في الصفحتين ٨١ و٨٩.</p></section>
 <section id="source"><h2>النسخة المعتمدة</h2><p>«إسماعيل بن يحيى المزني ورسالته شرح السنة»، دراسة وتحقيق جمال عزّون. يضم الملف المرفق صور الصفحات ٧٥–٩٠ من الكتاب مع الحواشي. يبدأ الجواب في ص ٧٨، بعد السند وقصة السؤال.</p><p class="sub">يتكوّن المقتطف من ١٦ صفحة. عند استخدام عارض لا ينتقل تلقائيًا إلى الموضع، ابحث عن رقم الصفحة المطبوع أعلى الصورة.</p><div class="buttons"><a class="btn green" data-p="1" href="matn.pdf" target="_blank" rel="noopener">قراءة المتن</a><a href="https://d1.islamhouse.com/data/ar/ih_books/single_010/ar_shar7_elsunna_elmozane.pdf" target="_blank" rel="noreferrer">الكتاب كاملًا مع الدراسة ↗</a></div></section></main>
-<footer><div><div class="bar"><b>تصميم أبو وتين</b><a id="wa" class="btn green" href="https://wa.me/966545782534" rel="noreferrer">واتساب <bdi dir="ltr">054 578 2534</bdi></a></div><small id="privacy">لا ترسل الصفحة إحصاءات تصفّح. يفتح زر واتساب محادثة خارجية.</small></div></footer>
+<footer><div><div class="bar"><b>تصميم أبو وتين</b><a id="wa" class="btn green" href="https://wa.me/966545782534" rel="noreferrer">واتساب <bdi dir="ltr">054 578 2534</bdi></a></div><small id="privacy">نستخدم إحصاءات مجمعة مجهولة عن الزيارات والمدينة التقريبية ومدة البقاء والنقرات، دون أسماء ودون حفظ عنوان الشبكة. يفتح زر واتساب محادثة خارجية.</small></div></footer>
 <script>
 const $=q=>document.querySelector(q),items=[...document.querySelectorAll('details')];
-const analyticsScript="";
-if(/^https:\/\/plausible\.io\/js\/pa-[\w-]+\.js$/.test(analyticsScript)&&location.protocol==='https:'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
- window.plausible=function(){(plausible.q=plausible.q||[]).push(arguments)};
- plausible.init=i=>{plausible.o=i||{}};plausible.init();
- const s=document.createElement('script');s.async=true;s.src=analyticsScript;document.head.append(s);
- $('#privacy').textContent="نستخدم Plausible لإحصاءات مجمعة عن الزيارات وبلد الاتصال ومصدر الزيارة ومدة التفاعل والنقرات دون ملفات تعريف ارتباط. يعالج المزوّد عنوان الشبكة مؤقتًا. يفتح واتساب محادثة خارجية."
-}
-const track=name=>window.plausible?.(name);
+const track=()=>{}; // التتبع الموحد في ../analytics.js
 const refresh=()=>$('#all').textContent=items.every(d=>d.open)?'إغلاق الكل':'فتح الكل';
 $('#all').onclick=()=>{let show=items.some(d=>!d.open);items.forEach(d=>d.open=show);if(show)track('Expand All');refresh()};
 items.forEach((d,i)=>{d.ontoggle=refresh;d.querySelector('summary').onclick=()=>{if(!d.open)track('Topic '+(i+1))}});
-if(window.plausible&&window.IntersectionObserver){
+if(window.IntersectionObserver){
  const seen=new Set(),watch=new IntersectionObserver(entries=>entries.forEach(e=>{
  const el=e.target;clearTimeout(el.timer);if(e.intersectionRatio<.35)return;
  el.timer=setTimeout(()=>{if(document.hidden)return;watch.unobserve(el);
@@ -63,7 +56,7 @@ if(window.plausible&&window.IntersectionObserver){
 $('#wa').onclick=()=>track('WhatsApp Click');
 $('#pdf').onclick=()=>track('PDF Click');
 $('#share').onclick=async()=>{
- const url=location.href.split(/[?#]/)[0],msg=$('#msg');
+ const url='https://muzani.zarraqai.com/',msg=$('#msg');
  try{if(location.protocol==='file:'){msg.textContent='لمشاركة النسخة المحلية، أرسل ملف HTML نفسه، فالمتن مضمّن فيه.';return}
  if(navigator.share)await navigator.share({title:document.title,url});
  else{await navigator.clipboard.writeText(url);msg.textContent='نُسخ رابط الصفحة'}
@@ -73,4 +66,4 @@ const data='JVBERi0xLjcKJcK1wrYKCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBS
 const file=URL.createObjectURL(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'application/pdf'}));
 $('#pdf').href=file;
 document.querySelectorAll('[data-p]').forEach(a=>{a.href=file+'#page='+a.dataset.p;a.onclick=()=>track('Read Source')});
-</script></html>
+</script><script defer src="../analytics.js"></script></html>
