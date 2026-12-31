@@ -37,6 +37,20 @@
     if (qs.get(k)) utm[k] = qs.get(k).slice(0, 80);
   }
 
+
+  /* طراز الجوال: كروم أندرويد يكشفه عند الطلب، وغيره من بصمة الجهاز؛
+     الآيفون لا يكشف طرازه أبدًا فيبقى iPhone. */
+  let deviceModel = '';
+  try {
+    const m = navigator.userAgent.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build\/|\))/);
+    if (m && m[1].trim().toUpperCase() !== 'K') deviceModel = m[1].trim().slice(0, 60);
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['model'])
+        .then(v => { if (v && v.model) deviceModel = String(v.model).slice(0, 60); })
+        .catch(() => {});
+    }
+  } catch (_) {}
+
   let visibleSince = document.visibilityState === 'visible' ? Date.now() : null;
   let visibleMs = 0;
   let maxScroll = 0;
@@ -47,7 +61,7 @@
       event, page, title: document.title.slice(0, 120),
       visitor, session, new_visitor: isNew,
       referrer: document.referrer || '',
-      props: Object.assign({ duration_s: durationS(), scroll: maxScroll }, utm, props || {})
+      props: Object.assign({ duration_s: durationS(), scroll: maxScroll, model: deviceModel }, utm, props || {})
     });
     try {
       fetch(ENDPOINT, {
